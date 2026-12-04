@@ -334,6 +334,103 @@
   margin-top: 0.55rem;
 }
 
+.worship-night-signup-inline {
+  margin-top: 1.15rem;
+  max-width: 520px;
+}
+
+.worship-night-signup-inline .worship-night-form {
+  margin-top: 0;
+}
+
+.worship-night-signup-inline .worship-night-form > button {
+  margin-top: 0.55rem;
+}
+
+.worship-night-past-events {
+  margin: 2rem auto 0;
+  max-width: 1000px;
+  text-align: left;
+  width: 100%;
+}
+
+.worship-night-past-heading {
+  margin-bottom: 0.85rem;
+}
+
+.worship-night-past-heading .eyebrow {
+  color: #8c542f;
+  font-size: 0.76rem;
+  letter-spacing: 0.11em;
+  margin: 0 0 0.25rem;
+}
+
+.worship-night-past-heading h2 {
+  color: #392820;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3.5vw, 1.95rem);
+  font-weight: 400;
+  margin: 0;
+}
+
+.worship-night-past-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.worship-night-past-card {
+  background: rgba(255, 248, 237, 0.96);
+  border: 1px solid #e6c8a5;
+  border-radius: 0.9rem;
+  color: #30231d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.05rem 1.15rem;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.worship-night-past-card:hover,
+.worship-night-past-card:focus-visible {
+  border-color: #8c542f;
+  box-shadow: 0 10px 24px rgba(57, 40, 32, 0.12);
+  transform: translateY(-2px);
+}
+
+.worship-night-past-date {
+  color: #8c542f;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.worship-night-past-card h3 {
+  color: #392820;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.worship-night-past-card p {
+  color: #665349;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin: 0;
+  text-align: left;
+}
+
+.worship-night-past-cta {
+  color: #68422e;
+  font-size: 0.88rem;
+  font-weight: 750;
+  margin-top: 0.45rem;
+}
+
 .worship-night-archive-link-wrap {
   margin: 0.85rem auto 0;
   max-width: 1000px;
@@ -416,6 +513,25 @@
 .worship-night-dark .worship-night-preview-card { border-color: #59616d; background: #171b22; }
 .worship-night-dark .worship-night-preview-card h3 { color: #fff; }
 .worship-night-dark .worship-night-song-admin-actions .worship-night-delete { color: #ffb7a9; }
+.worship-night-dark .worship-night-past-heading .eyebrow,
+.worship-night-dark .worship-night-archive-header .eyebrow,
+.worship-night-dark .worship-night-past-date { color: #e6b981; }
+.worship-night-dark .worship-night-past-heading h2,
+.worship-night-dark .worship-night-archive-header h1,
+.worship-night-dark .worship-night-past-card h3 { color: #fff4e7; }
+.worship-night-dark .worship-night-archive-header > p:last-child,
+.worship-night-dark .worship-night-past-card p { color: #ded8d0; }
+.worship-night-dark .worship-night-past-card {
+  border-color: #4c535e;
+  background: rgba(31, 37, 46, 0.96);
+  color: #f4f1ec;
+}
+.worship-night-dark .worship-night-past-card:hover,
+.worship-night-dark .worship-night-past-card:focus-visible {
+  border-color: #e6b981;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+.worship-night-dark .worship-night-past-cta { color: #e7c49e; }
 
 .worship-night-archive-page {
   justify-content: flex-start;
@@ -608,6 +724,10 @@
 
   .worship-night-archive-page {
     padding-top: 4.75rem;
+  }
+
+  .worship-night-past-events {
+    margin-top: 1.35rem;
   }
 
   .worship-night-archive-link-wrap {

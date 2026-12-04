@@ -30,6 +30,7 @@ import RoadToEmmausSong from "./Pages/RoadToEmmaus/Song";
 import WorthyForSongTrackPage from "./Pages/WorthyForSong/Song";
 import WorshipNight from "./Pages/WorshipNight";
 import WorshipNightArchive from "./Pages/WorshipNightArchive";
+import WorshipNightEvent from "./Pages/WorshipNightEvent";
 import SongLyrics from "./Pages/SongLyrics/SongLyrics";
 
 // App is the main "layout" component for the whole website.
@@ -57,6 +58,7 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/worship-night" element={<WorshipNight />} />
         <Route path="/worship-night/archive" element={<WorshipNightArchive />} />
+        <Route path="/worship-night/:eventSlug" element={<WorshipNightEvent />} />
         <Route path="/songlyrics" element={<SongLyrics />} />
         <Route path="/songlyrics/:folderSlug" element={<SongLyrics />} />
         <Route path="/songlyrics/:folderSlug/:dateId" element={<SongLyrics />} />
