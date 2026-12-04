@@ -1,0 +1,1097 @@
+/* ==========================================================================
+   Standalone Song Lyrics App (/songlyrics)
+   Completely separate theme from the main Worthy for Worship site.
+   ========================================================================== */
+
+.sl-app {
+  --sl-bg: #f4f6f9;
+  --sl-bg-accent: radial-gradient(circle at top center, #ffffff 0%, #f4f6f9 55%, #e9eef5 100%);
+  --sl-surface: #ffffff;
+  --sl-surface-subtle: #f8fafc;
+  --sl-surface-elevated: rgba(255, 255, 255, 0.92);
+  --sl-border: #dbe2eb;
+  --sl-border-strong: #c4cfdd;
+  --sl-text: #0f172a;
+  --sl-text-secondary: #475569;
+  --sl-text-muted: #64748b;
+  --sl-accent: #1d4e7a;
+  --sl-accent-hover: #163d61;
+  --sl-accent-soft: #e7f0f9;
+  --sl-accent-text: #184369;
+  --sl-live-bg: #e6f6ee;
+  --sl-live-text: #146c43;
+  --sl-warn-bg: #fef3c7;
+  --sl-warn-text: #92400e;
+  --sl-danger: #b42318;
+  --sl-danger-bg: #fef3f2;
+  --sl-danger-border: #fecdca;
+  --sl-lyric-title: #090d16;
+  --sl-lyric-line: #0f172a;
+  --sl-lyric-section: #1d4e7a;
+  --sl-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --sl-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
+  --sl-shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.22);
+
+  background: var(--sl-bg-accent);
+  color: var(--sl-text);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.sl-app.sl-dark {
+  --sl-bg: #0d1117;
+  --sl-bg-accent: radial-gradient(circle at top center, #161d29 0%, #0d1117 65%);
+  --sl-surface: #151b24;
+  --sl-surface-subtle: #1c2430;
+  --sl-surface-elevated: rgba(21, 27, 36, 0.94);
+  --sl-border: #2b3545;
+  --sl-border-strong: #3b475a;
+  --sl-text: #f1f5f9;
+  --sl-text-secondary: #cbd5e1;
+  --sl-text-muted: #94a3b8;
+  --sl-accent: #7cb8f5;
+  --sl-accent-hover: #9ac9f8;
+  --sl-accent-soft: rgba(124, 184, 245, 0.14);
+  --sl-accent-text: #a5d0fb;
+  --sl-live-bg: rgba(34, 197, 94, 0.16);
+  --sl-live-text: #6ee7b7;
+  --sl-warn-bg: rgba(245, 158, 11, 0.16);
+  --sl-warn-text: #fcd34d;
+  --sl-danger: #fca5a5;
+  --sl-danger-bg: rgba(239, 68, 68, 0.14);
+  --sl-danger-border: rgba(248, 113, 113, 0.35);
+  --sl-lyric-title: #ffffff;
+  --sl-lyric-line: #edf2f7;
+  --sl-lyric-section: #8cc4fa;
+  --sl-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --sl-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --sl-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+/* Top standalone bar */
+.sl-topbar {
+  background: var(--sl-surface-elevated);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--sl-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.sl-topbar-inner {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 960px;
+  min-height: 3.4rem;
+  padding: 0.55rem clamp(0.9rem, 3.5vw, 1.75rem);
+}
+
+.sl-topbar-left {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+.sl-brand {
+  align-items: center;
+  color: var(--sl-text);
+  display: inline-flex;
+  font-size: 0.98rem;
+  font-weight: 800;
+  gap: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.sl-brand-dot {
+  background: var(--sl-accent);
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.6rem;
+  width: 0.6rem;
+}
+
+.sl-back-link {
+  align-items: center;
+  color: var(--sl-accent-text);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
+.sl-back-link:hover,
+.sl-back-link:focus-visible {
+  text-decoration: underline;
+}
+
+.sl-topbar-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+}
+
+.sl-pill-btn {
+  align-items: center;
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: 999px;
+  color: var(--sl-text);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-pill-btn:hover,
+.sl-pill-btn:focus-visible {
+  background: var(--sl-surface-subtle);
+  border-color: var(--sl-accent);
+}
+
+.sl-pill-btn-active {
+  background: var(--sl-accent);
+  border-color: var(--sl-accent);
+  color: #ffffff;
+}
+
+.sl-dark .sl-pill-btn-active {
+  color: #0b1320;
+}
+
+.sl-pill-btn-active:hover,
+.sl-pill-btn-active:focus-visible {
+  background: var(--sl-accent-hover);
+  border-color: var(--sl-accent-hover);
+}
+
+/* Main layout */
+.sl-main {
+  flex: 1;
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(0.85rem, 3.5vw, 1.75rem) 2.5rem;
+}
+
+.sl-container {
+  margin: 0 auto;
+  max-width: 920px;
+  width: 100%;
+}
+
+.sl-eyebrow {
+  color: var(--sl-accent-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+}
+
+/* Hub header */
+.sl-hub-hero {
+  margin-bottom: 1.5rem;
+}
+
+.sl-hub-hero h1 {
+  color: var(--sl-text);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 0.55rem;
+}
+
+.sl-hub-subtitle {
+  color: var(--sl-text-secondary);
+  font-size: 1rem;
+  margin: 0;
+  max-width: 40rem;
+}
+
+/* Buttons */
+.sl-btn {
+  align-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  justify-content: center;
+  padding: 0.6rem 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sl-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.sl-btn-primary {
+  background: var(--sl-accent);
+  border: 1px solid var(--sl-accent);
+  color: #ffffff;
+}
+
+.sl-dark .sl-btn-primary {
+  color: #0b1320;
+}
+
+.sl-btn-primary:hover:not(:disabled),
+.sl-btn-primary:focus-visible:not(:disabled) {
+  background: var(--sl-accent-hover);
+  border-color: var(--sl-accent-hover);
+}
+
+.sl-btn-secondary {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border-strong);
+  color: var(--sl-text);
+}
+
+.sl-btn-secondary:hover:not(:disabled),
+.sl-btn-secondary:focus-visible:not(:disabled) {
+  background: var(--sl-surface-subtle);
+  border-color: var(--sl-accent);
+}
+
+.sl-btn-ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--sl-text-secondary);
+}
+
+.sl-btn-ghost:hover:not(:disabled),
+.sl-btn-ghost:focus-visible:not(:disabled) {
+  background: var(--sl-surface-subtle);
+  border-color: var(--sl-border);
+  color: var(--sl-text);
+}
+
+.sl-btn-danger {
+  background: var(--sl-danger-bg);
+  border: 1px solid var(--sl-danger-border);
+  color: var(--sl-danger);
+}
+
+.sl-btn-danger:hover:not(:disabled),
+.sl-btn-danger:focus-visible:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.sl-btn-add-song {
+  background: var(--sl-surface);
+  border: 2px dashed var(--sl-border-strong);
+  border-radius: 14px;
+  color: var(--sl-accent-text);
+  font-size: 0.95rem;
+  justify-self: stretch;
+  padding: 0.95rem 1.25rem;
+}
+
+.sl-btn-add-song:hover,
+.sl-btn-add-song:focus-visible {
+  background: var(--sl-accent-soft);
+  border-color: var(--sl-accent);
+}
+
+/* Status & empty states */
+.sl-status-banner {
+  background: var(--sl-accent-soft);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  color: var(--sl-accent-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 1.2rem;
+  padding: 0.72rem 1rem;
+}
+
+.sl-empty-state {
+  color: var(--sl-text-secondary);
+  font-size: 1rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.sl-empty-card {
+  background: var(--sl-surface);
+  border: 1px dashed var(--sl-border-strong);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.sl-empty-card h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.45rem;
+}
+
+.sl-empty-card p {
+  color: var(--sl-text-secondary);
+  margin: 0 auto 1.1rem;
+  max-width: 30rem;
+}
+
+/* Admin cards & forms */
+.sl-admin-card,
+.sl-admin-toolbar {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 16px;
+  box-shadow: var(--sl-shadow-sm);
+  margin-bottom: 1.35rem;
+  padding: clamp(1rem, 3vw, 1.35rem);
+}
+
+.sl-admin-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.3rem;
+}
+
+.sl-admin-hint,
+.sl-admin-qr-note {
+  color: var(--sl-text-secondary);
+  font-size: 0.88rem;
+  margin: 0 0 0.9rem;
+}
+
+.sl-admin-qr-note {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.sl-admin-qr-note code,
+.sl-slug-preview code,
+.sl-format-tip code {
+  background: var(--sl-surface-subtle);
+  border: 1px solid var(--sl-border);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.sl-form-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sl-field,
+.sl-editor-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sl-field span,
+.sl-editor-field span {
+  color: var(--sl-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.sl-field input,
+.sl-editor-field input,
+.sl-editor-field textarea,
+.sl-date-switcher select {
+  background: var(--sl-surface-subtle);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: var(--sl-text);
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  width: 100%;
+}
+
+.sl-field input:focus,
+.sl-editor-field input:focus,
+.sl-editor-field textarea:focus,
+.sl-date-switcher select:focus {
+  border-color: var(--sl-accent);
+  outline: 2px solid var(--sl-accent-soft);
+  outline-offset: 1px;
+}
+
+.sl-slug-preview {
+  color: var(--sl-text-secondary);
+  font-size: 0.84rem;
+  margin: 0.65rem 0 0;
+}
+
+.sl-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+/* Folder grid */
+.sl-folder-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sl-folder-card {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 16px;
+  box-shadow: var(--sl-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sl-folder-card:hover {
+  border-color: var(--sl-border-strong);
+}
+
+.sl-folder-card h2 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.sl-folder-title-link {
+  color: var(--sl-text);
+  text-decoration: none;
+}
+
+.sl-folder-title-link:hover,
+.sl-folder-title-link:focus-visible {
+  color: var(--sl-accent-text);
+  text-decoration: underline;
+}
+
+.sl-folder-desc {
+  color: var(--sl-text-secondary);
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}
+
+.sl-folder-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.sl-meta-badge {
+  background: var(--sl-accent-soft);
+  border-radius: 999px;
+  color: var(--sl-accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+}
+
+.sl-meta-muted {
+  color: var(--sl-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sl-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+.sl-inline-edit-form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* Folder lyrics header */
+.sl-folder-header {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sl-folder-header-text {
+  min-width: 0;
+}
+
+.sl-folder-header h1 {
+  color: var(--sl-text);
+  font-size: clamp(1.85rem, 5.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.sl-folder-header-desc {
+  color: var(--sl-text-secondary);
+  font-size: 0.95rem;
+  margin: 0.4rem 0 0;
+}
+
+.sl-active-date-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.sl-active-date-label {
+  color: var(--sl-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sl-badge {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.sl-badge-live {
+  background: var(--sl-live-bg);
+  color: var(--sl-live-text);
+}
+
+.sl-badge-archive {
+  background: var(--sl-warn-bg);
+  color: var(--sl-warn-text);
+}
+
+.sl-latest-link {
+  color: var(--sl-accent-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sl-latest-link:hover,
+.sl-latest-link:focus-visible {
+  text-decoration: underline;
+}
+
+.sl-date-switcher {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 210px;
+}
+
+.sl-date-switcher label {
+  color: var(--sl-text-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Admin toolbar inside folder view */
+.sl-admin-toolbar-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: space-between;
+}
+
+.sl-admin-toolbar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sl-date-form {
+  border-top: 1px solid var(--sl-border);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.sl-date-form h3 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+/* ==========================================================================
+   Lyrics surface & mobile-optimized song cards (matching Worship Night UX)
+   ========================================================================== */
+
+.sl-lyrics-surface {
+  position: relative;
+}
+
+.sl-song-jump {
+  margin: 0 0 0.9rem auto;
+  max-width: 100%;
+  position: sticky;
+  top: 4.1rem;
+  width: fit-content;
+  z-index: 20;
+}
+
+.sl-song-jump summary {
+  align-items: center;
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: 10px;
+  box-shadow: var(--sl-shadow-sm);
+  color: var(--sl-text);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.88rem;
+  font-weight: 750;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0.58rem 0.85rem;
+  width: fit-content;
+}
+
+.sl-song-jump summary::-webkit-details-marker {
+  display: none;
+}
+
+.sl-menu-icon {
+  display: grid;
+  gap: 4px;
+  width: 18px;
+}
+
+.sl-menu-icon i {
+  background: currentColor;
+  border-radius: 2px;
+  display: block;
+  height: 2px;
+}
+
+.sl-song-jump ol {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--sl-shadow-md);
+  display: grid;
+  gap: 0.3rem;
+  list-style-position: inside;
+  margin: 0;
+  max-height: min(55vh, 24rem);
+  overflow-y: auto;
+  padding: 0.65rem;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  width: min(20rem, calc(100vw - 2rem));
+}
+
+.sl-song-jump li {
+  color: var(--sl-text-muted);
+  padding: 0.22rem 0.2rem;
+}
+
+.sl-song-jump a {
+  border-radius: 6px;
+  color: var(--sl-accent-text);
+  font-weight: 750;
+  padding: 0.28rem 0.35rem;
+  text-decoration: none;
+}
+
+.sl-song-jump a:hover,
+.sl-song-jump a:focus-visible {
+  background: var(--sl-accent-soft);
+  text-decoration: underline;
+}
+
+.sl-song-list {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.sl-song-card {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 16px;
+  box-shadow: var(--sl-shadow-sm);
+  min-width: 0;
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+  scroll-margin-top: 4.5rem;
+}
+
+.sl-song-card > h3 {
+  color: var(--sl-lyric-title);
+  font-size: clamp(1.75rem, 5vw, 2.3rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 2.35rem;
+  scroll-margin-top: 4.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sl-lyrics-text {
+  color: var(--sl-lyric-line);
+  font-size: clamp(1.2rem, 2.7vw, 1.55rem);
+  font-style: italic;
+  font-weight: 750;
+  line-height: 1.26;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  width: 100%;
+}
+
+.sl-lyrics-line,
+.sl-lyrics-section-label {
+  margin: 0;
+}
+
+.sl-lyrics-line {
+  overflow-wrap: normal;
+  white-space: normal;
+  width: 100%;
+}
+
+.sl-lyrics-section-label {
+  color: var(--sl-lyric-section);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.88em;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin: 2rem 0 1.6rem;
+  text-transform: uppercase;
+}
+
+.sl-lyrics-spacer {
+  height: 0.55rem;
+}
+
+/* Song editor inside admin mode */
+.sl-song-editor-header {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.sl-song-number {
+  color: var(--sl-text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sl-unsaved-badge {
+  background: var(--sl-warn-bg);
+  border-radius: 999px;
+  color: var(--sl-warn-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.18rem 0.58rem;
+}
+
+.sl-editor-field {
+  margin-bottom: 1rem;
+}
+
+.sl-editor-field textarea {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  min-height: 15.5rem;
+  resize: vertical;
+}
+
+.sl-format-tip {
+  color: var(--sl-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Live 360px mobile preview */
+.sl-live-preview {
+  margin: 0.25rem 0 1.1rem;
+}
+
+.sl-live-preview summary {
+  color: var(--sl-accent-text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 750;
+  width: fit-content;
+}
+
+.sl-preview-note {
+  color: var(--sl-text-muted);
+  font-size: 0.86rem;
+  margin: 0.45rem 0 0;
+}
+
+.sl-preview-phone {
+  background: var(--sl-bg);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: 24px;
+  box-sizing: border-box;
+  margin: 0.75rem auto 0;
+  padding: 0.95rem;
+  width: min(100%, 360px);
+}
+
+.sl-preview-card {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 12px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1rem 0.9rem;
+}
+
+.sl-preview-card h3 {
+  color: var(--sl-lyric-title);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 1.35rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sl-preview-card .sl-lyrics-text {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.sl-song-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* QR Share Modal */
+.sl-modal-backdrop {
+  align-items: center;
+  background: rgba(10, 15, 26, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 100;
+}
+
+.sl-modal-card {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 20px;
+  box-shadow: var(--sl-shadow-lg);
+  color: var(--sl-text);
+  max-height: calc(100dvh - 2rem);
+  max-width: 440px;
+  overflow-y: auto;
+  padding: 1.35rem;
+  width: 100%;
+}
+
+.sl-modal-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.sl-modal-header h2 {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.sl-icon-button {
+  background: var(--sl-surface-subtle);
+  border: 1px solid var(--sl-border);
+  border-radius: 999px;
+  color: var(--sl-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  height: 2rem;
+  line-height: 1;
+  width: 2rem;
+}
+
+.sl-icon-button:hover,
+.sl-icon-button:focus-visible {
+  border-color: var(--sl-accent);
+  color: var(--sl-text);
+}
+
+.sl-modal-note {
+  color: var(--sl-text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.sl-qr-frame {
+  background: #ffffff;
+  border: 1px solid var(--sl-border);
+  border-radius: 14px;
+  display: grid;
+  margin: 0 auto 0.9rem;
+  padding: 0.75rem;
+  place-items: center;
+  width: fit-content;
+}
+
+.sl-qr-frame img {
+  display: block;
+  height: min(240px, 60vw);
+  width: min(240px, 60vw);
+}
+
+.sl-qr-url-box {
+  background: var(--sl-surface-subtle);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  word-break: break-all;
+}
+
+.sl-qr-url-box code {
+  color: var(--sl-text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.sl-modal-actions {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Discreet standalone footer */
+.sl-footer {
+  border-top: 1px solid var(--sl-border);
+  margin-top: auto;
+  padding: 1rem clamp(0.9rem, 3.5vw, 1.75rem);
+}
+
+.sl-footer-inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.sl-footer-auth {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sl-footer-note {
+  color: var(--sl-text-muted);
+  font-size: 0.8rem;
+}
+
+.sl-footer-link,
+.sl-footer-btn {
+  background: transparent;
+  border: 0;
+  color: var(--sl-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0;
+  text-decoration: none;
+}
+
+.sl-footer-link:hover,
+.sl-footer-link:focus-visible,
+.sl-footer-btn:hover,
+.sl-footer-btn:focus-visible {
+  color: var(--sl-text);
+  text-decoration: underline;
+}
+
+/* Responsive mobile optimizations */
+@media (max-width: 700px) {
+  .sl-folder-grid,
+  .sl-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sl-folder-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sl-date-switcher {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .sl-main {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .sl-song-card {
+    border-radius: 14px;
+    padding: 1.15rem 0.9rem;
+  }
+
+  .sl-song-card > h3 {
+    font-size: clamp(1.55rem, 6.5vw, 1.95rem);
+    margin-bottom: 1.85rem;
+  }
+
+  .sl-lyrics-text {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .sl-lyrics-section-label {
+    margin: 1.75rem 0 1.35rem;
+  }
+
+  .sl-modal-actions {
+    grid-template-columns: 1fr;
+  }
+}

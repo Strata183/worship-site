@@ -30,6 +30,7 @@ import RoadToEmmausSong from "./Pages/RoadToEmmaus/Song";
 import WorthyForSongTrackPage from "./Pages/WorthyForSong/Song";
 import WorshipNight from "./Pages/WorshipNight";
 import WorshipNightArchive from "./Pages/WorshipNightArchive";
+import SongLyrics from "./Pages/SongLyrics/SongLyrics";
 
 // App is the main "layout" component for the whole website.
 // It decides which page appears for each URL.
@@ -41,7 +42,9 @@ function AppContent() {
     pathname === "/road-to-emmaus" ||
     pathname.startsWith("/road-to-emmaus/") ||
     pathname === "/worthy-for-song" ||
-    pathname.startsWith("/worthy-for-song/");
+    pathname.startsWith("/worthy-for-song/") ||
+    pathname === "/songlyrics" ||
+    pathname.startsWith("/songlyrics/");
 
   return (
     <>
@@ -54,6 +57,9 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/worship-night" element={<WorshipNight />} />
         <Route path="/worship-night/archive" element={<WorshipNightArchive />} />
+        <Route path="/songlyrics" element={<SongLyrics />} />
+        <Route path="/songlyrics/:folderSlug" element={<SongLyrics />} />
+        <Route path="/songlyrics/:folderSlug/:dateId" element={<SongLyrics />} />
 
         {/* Protected route: visitors must be signed in before seeing Library. */}
         <Route
