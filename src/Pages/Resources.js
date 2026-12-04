@@ -11,6 +11,11 @@ const resourceGroups = [
         path: "/songs",
       },
       {
+        title: "Song Lyrics",
+        description: "Mobile-friendly song lyrics organized by ministry folder and date.",
+        path: "/songlyrics",
+      },
+      {
         title: "Articles",
         description: "Thoughts on biblical worship and serving the local church.",
         path: "/articles",
