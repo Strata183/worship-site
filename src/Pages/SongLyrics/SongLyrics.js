@@ -1207,7 +1207,7 @@ function SongLyrics() {
                           </span>
                           <span>Songs ({songs.length})</span>
                         </summary>
-                        <ol>
+                        <ol start={0}>
                           <li>
                             <a
                               href="#sl-top"
@@ -1399,13 +1399,21 @@ function SongLyrics() {
 
       <footer className="sl-footer">
         <div className="sl-footer-inner">
-          {isFolderView ? (
-            <Link className="sl-footer-link" to="/songlyrics">
-              All ministry folders
+          <div className="sl-footer-links">
+            <Link className="sl-footer-link" to="/">
+              Worthy for Worship
             </Link>
-          ) : (
-            <span className="sl-footer-note">Mobile-friendly song lyrics</span>
-          )}
+            {isFolderView && (
+              <>
+                <span aria-hidden="true" className="sl-footer-sep">
+                  ·
+                </span>
+                <Link className="sl-footer-link" to="/songlyrics">
+                  All ministry folders
+                </Link>
+              </>
+            )}
+          </div>
 
           <div className="sl-footer-auth">
             {!user ? (
